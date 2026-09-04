@@ -1,0 +1,28 @@
+city,crime_type,year,month,cases,risk_level
+Mumbai,Theft,2025,January,420,High
+Mumbai,Robbery,2025,January,135,High
+Mumbai,Assault,2025,February,185,High
+Mumbai,Cybercrime,2025,February,210,High
+Mumbai,Fraud,2025,March,160,Medium
+Pune,Theft,2025,January,280,High
+Pune,Cybercrime,2025,January,145,Medium
+Pune,Assault,2025,February,110,Medium
+Pune,Fraud,2025,March,95,Medium
+Pune,Robbery,2025,March,72,Low
+Nashik,Theft,2025,January,120,Medium
+Nashik,Assault,2025,February,68,Low
+Nashik,Cybercrime,2025,March,82,Medium
+Nagpur,Theft,2025,January,210,High
+Nagpur,Robbery,2025,February,98,Medium
+Nagpur,Fraud,2025,March,125,Medium
+Thane,Theft,2025,January,175,Medium
+Thane,Assault,2025,February,92,Medium
+Thane,Cybercrime,2025,March,115,Medium
+chh Sambajinagar,Theft,2025,January,88,Low
+chh Sambajinagar,Fraud,2025,February,54,Low
+chh Sambajinagar,Assault,2025,March,61,Low
+navi Mumbai,Theft,2025,January,280,High
+navi Mumbai,Cybercrime,2025,January,145,Medium
+navi Mumbai,Assault,2025,February,110,Medium
+navi Mumbai,Fraud,2025,March,59,low
+navi Mumbai,Robbery,2025,March,98,Low
