@@ -88,6 +88,17 @@ main {
   padding: 32px 0 48px;
 }
 
+.data-notice {
+  background: #fff8e7;
+  border: 1px solid #f1dfaa;
+  border-radius: 12px;
+  color: #725619;
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 18px;
+  padding: 13px 16px;
+}
+
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -359,6 +370,57 @@ main {
   overflow-x: auto;
 }
 
+.chatbot-panel {
+  margin-top: 18px;
+}
+
+.chat-messages {
+  display: grid;
+  gap: 10px;
+  margin: 18px 0;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.chat-message {
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+  max-width: 82%;
+  padding: 11px 13px;
+}
+
+.chat-message.assistant {
+  background: #edf4ff;
+  color: #344b75;
+}
+
+.chat-message.user {
+  background: #285fc6;
+  color: #fff;
+  justify-self: end;
+}
+
+.chat-form {
+  display: flex;
+  gap: 10px;
+}
+
+.chat-form input {
+  border: 1px solid #d9e0ed;
+  border-radius: 8px;
+  color: #34415c;
+  flex: 1;
+  font: inherit;
+  padding: 10px 12px;
+}
+
+.download-button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
 table {
   border-collapse: collapse;
   min-width: 640px;
@@ -473,5 +535,14 @@ td {
   .panel,
   .stat-card {
     border-radius: 13px;
+  }
+
+  .chat-form {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .chat-message {
+    max-width: 94%;
   }
 }

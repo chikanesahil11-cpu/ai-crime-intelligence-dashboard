@@ -1,16 +1,14 @@
 # AI Crime Intelligence Dashboard
 
-A full-stack dashboard for analysing reported crime data across cities. It combines a React interface with a FastAPI analytics service and presents actionable, data-driven intelligence.
+A full-stack portfolio dashboard for analysing demonstration crime records across Maharashtra cities. It combines a React interface with a FastAPI analytics service.
 
 ## Features
 
-- Live dashboard KPI cards: total cases, recent cases, high-risk areas, and most common crime
-- Monthly crime-trend visualisation
-- Crime-category breakdown
-- Ranked crime-hotspot list by city
-- AI Intelligence Brief generated from the dataset
-- City filter for crime records
-- Responsive dashboard layout
+- KPI cards, monthly crime trends, and category totals
+- Crime-hotspot ranking by city
+- Data-driven intelligence brief
+- City filter and CSV report download
+- Responsive React interface
 
 ## Technology
 
@@ -29,8 +27,6 @@ cd backend
 .\.venv\Scripts\python.exe -m uvicorn main:app --reload --port 8000
 ```
 
-The API will be available at `http://127.0.0.1:8000`.
-
 ### Frontend
 
 ```powershell
@@ -38,7 +34,18 @@ cd frontend
 npm.cmd run dev
 ```
 
-Open `http://localhost:5173` in your browser.
+Open `http://localhost:5173`.
+
+## Enable the AI chatbot
+
+The chatbot is ready but requires your own OpenAI API key. Create `backend/.env` from `backend/.env.example`, then add your key:
+
+```text
+OPENAI_API_KEY=your_openai_api_key_here
+OPENAI_MODEL=gpt-5-mini
+```
+
+Restart the backend after saving. Never commit `backend/.env`; it is already ignored by `.gitignore`.
 
 ## API endpoints
 
@@ -51,7 +58,8 @@ Open `http://localhost:5173` in your browser.
 | `/api/hotspots` | City hotspot ranking |
 | `/api/insights` | Generated intelligence findings |
 | `/api/crimes` | Crime records, with optional `city` filter |
+| `/api/chat` | AI answers about the loaded demonstration data |
 
-## Data
+## Data notice
 
-The dashboard currently uses a small demonstration dataset in `data/crime_data.csv`. Replace it with a verified public dataset before presenting real-world conclusions.
+`data/crime_data.csv` contains demonstration records created for this portfolio project. It is not official or live crime data and must not be used for real-world conclusions.
