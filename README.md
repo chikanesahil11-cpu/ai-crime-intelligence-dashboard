@@ -2,18 +2,22 @@
 
 A full-stack portfolio dashboard for analysing demonstration crime records across Maharashtra cities. It combines a React interface with a FastAPI analytics service.
 
+**Live Demo:** https://ai-crime-intelligence-dashboard.onrender.com *(Hosted on Render Free tier — first load may take 30–60 seconds if the service is waking from sleep.)*
+
 ## Features
 
 - KPI cards, monthly crime trends, and category totals
-- Crime-hotspot ranking by city
-- Data-driven intelligence brief
+- Crime-hotspot ranking and interactive Leaflet map by city
+- Data-driven intelligence brief and AI Q&A assistant
+- Account authentication and admin CSV upload
 - City filter and CSV report download
 - Responsive React interface
 
 ## Technology
 
-- Frontend: React, Vite, CSS
-- Backend: Python, FastAPI, Pandas
+- Frontend: React, Vite, Leaflet, CSS
+- Backend: Python, FastAPI, Pandas, SQLite
+- Deployment: Docker, Render
 - Data: CSV
 
 ## Run the project
@@ -65,6 +69,10 @@ Restart the backend after saving. Never commit `backend/.env`; it is already ign
 | `/api/insights` | Generated intelligence findings |
 | `/api/crimes` | Crime records, with optional `city` filter |
 | `/api/chat` | AI answers about the loaded demonstration data |
+
+## Deployment (Docker / Render)
+
+The repository includes a multi-stage `Dockerfile` and `render.yaml` that build the React frontend and serve it directly from FastAPI on port `8000` (or `$PORT`). Optional environment variables (`OPENAI_API_KEY`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `CORS_ORIGINS`) can be configured in the hosting dashboard.
 
 ## Data notice
 
