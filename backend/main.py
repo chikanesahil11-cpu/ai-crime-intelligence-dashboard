@@ -10,16 +10,29 @@ import pandas as pd
 from dotenv import load_dotenv
 from fastapi import Depends, FastAPI, File, Header, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 BASE_DIR = Path(__file__).resolve().parent
 load_dotenv(BASE_DIR / ".env")
 DATA_FILE = BASE_DIR.parent / "data" / "crime_data.csv"
 DB_FILE = BASE_DIR / "crime_intelligence.db"
+FRONTEND_DIST = BASE_DIR.parent / "frontend" / "dist"
+FRONTEND_INDEX = FRONTEND_DIST / "index.html"
 REQUIRED_COLUMNS = ["city", "crime_type", "year", "month", "cases", "risk_level"]
 
+default_origins = "http://localhost:5173,http://127.0.0.1:5173"
+allowed_origins = [
+    origin.strip()
+    for origin in os.getenv("CORS_ORIGINS", default_origins).split(",")
+    if origin.strip()
+]
+
 app = FastAPI(title="AI Crime Intelligence Dashboard")
-app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"], allow_credentials=True, allow_methods=["*"], allow_headers=["*"])
+app.add_middleware(CORSMiddleware, allow_origins=allowed_origins, allow_credentials=True, allow_methods=["*"], allow_headers=["*"])
+if (FRONTEND_DIST / "assets").is_dir():
+    app.mount("/assets", StaticFiles(directory=FRONTEND_DIST / "assets"), name="assets")
 
 
 class Credentials(BaseModel):
@@ -139,7 +152,10 @@ def dashboard_context(frame):
 
 
 @app.get("/")
-def home(): return {"message": "AI Crime Intelligence Dashboard API is running"}
+def home():
+    if FRONTEND_INDEX.is_file():
+        return FileResponse(FRONTEND_INDEX)
+    return {"message": "AI Crime Intelligence Dashboard API is running"}
 
 
 @app.get("/health")
@@ -252,3 +268,16 @@ def chat(request: ChatRequest):
         return {"reply": response.output_text}
     except (OpenAIError, OSError):
         raise HTTPException(502, "The AI service could not answer right now.")
+
+
+@app.get("/{full_path:path}")
+def serve_frontend(full_path: str):
+    if full_path == "api" or full_path.startswith("api/"):
+        raise HTTPException(404, "Not found")
+    if FRONTEND_DIST.is_dir():
+        candidate = (FRONTEND_DIST / full_path).resolve()
+        if candidate.is_relative_to(FRONTEND_DIST.resolve()) and candidate.is_file():
+            return FileResponse(candidate)
+    if FRONTEND_INDEX.is_file():
+        return FileResponse(FRONTEND_INDEX)
+    raise HTTPException(404, "Not found")

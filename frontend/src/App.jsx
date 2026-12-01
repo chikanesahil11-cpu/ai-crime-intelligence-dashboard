@@ -8,7 +8,7 @@ import {
 import 'leaflet/dist/leaflet.css'
 import './App.css'
 
-const API_URL = '/api'
+const API_URL = import.meta.env.VITE_API_URL || '/api'
 
 const CITY_COORDINATES = {
   Mumbai: [19.076, 72.8777],
