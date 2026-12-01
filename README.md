@@ -36,6 +36,12 @@ npm.cmd run dev
 
 Open `http://localhost:5173`.
 
+## Accounts and admin access
+
+Anyone can register a standard account. To create the first administrator, copy `backend/.env.example` to `backend/.env`, set a private `ADMIN_EMAIL` and `ADMIN_PASSWORD`, then start the backend. Never commit `.env`.
+
+Administrators can upload CSV records using these columns: `city, crime_type, year, month, cases, risk_level`.
+
 ## Enable the AI chatbot
 
 The chatbot is ready but requires your own OpenAI API key. Create `backend/.env` from `backend/.env.example`, then add your key:

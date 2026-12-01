@@ -2,3 +2,5 @@ fastapi
 uvicorn
 pandas
 openai
+python-dotenv
+python-multipart
